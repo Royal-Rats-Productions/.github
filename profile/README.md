@@ -37,6 +37,6 @@ Most small RP servers cannot hire developers, so admins rely on scattered bots a
 
 ### Team
 
-Run by [@MRrat6005](https://github.com/MRrat6005) (Founder) and `@myska71` (Co-owner), with our development and roleplay teams and partners at ER:LC Russia.
+Run by [@MRrat6005](https://github.com/MRrat6005) (Founder) and [@Mysechka](https://github.com/Mysechka) (Co-owner), with our development and roleplay teams and partners at ER:LC Russia.
 
 Questions or collaboration: join our [Discord](https://discord.gg/TAm6NWhEka) or see [royalratsproductions.com](https://royalratsproductions.com/). Legal details are in the [Terms of Use](https://royalratsproductions.com/docs/legal/terms).
