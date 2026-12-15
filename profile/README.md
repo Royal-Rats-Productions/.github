@@ -2,45 +2,41 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/banner-dark.png">
     <source media="(prefers-color-scheme: light)" srcset="./assets/banner-light.png">
-    <img alt="Royal Rats Productions — We build what others build on." src="./assets/banner-light.png" width="100%">
+    <img alt="Royal Rats Productions" src="./assets/banner-light.png" width="100%">
   </picture>
 </p>
 
 <h2 align="center">Royal Rats Productions</h2>
 
 <p align="center">
-  An independent software &amp; digital ecosystem studio building the foundation for roleplay communities.
-</p>
-
-<p align="center">
   <a href="https://royalratsproductions.com/">Website</a> ·
   <a href="https://itscrown.app/">CROWN</a> ·
-  <a href="https://royalratsproductions.com/docs/">Documentation</a> ·
+  <a href="https://royalratsproductions.com/docs/">Docs</a> ·
   <a href="https://discord.gg/TAm6NWhEka">Discord</a> ·
   <a href="https://x.com/royalratsprods">X</a> ·
   <a href="https://youtube.com/@royalratsproductions">YouTube</a>
 </p>
 
-### Why We Exist
+### About
 
-Most roleplay communities do not have a dedicated engineering team, leaving them stuck with fragmented bots, brittle scripts, and manual spreadsheets. We believe the quality of a project's tools should never depend on the size of its budget or developer roster.
+Royal Rats Productions (RRP) is an independent team making tools for Roblox and Discord roleplay servers. We are not a registered company.
 
-**Royal Rats Productions** removes those technical barriers — building reliable infrastructure so community owners can compete on their ideas and atmosphere, not on maintaining glue code.
+Most small RP servers cannot hire developers, so admins rely on scattered bots and manual spreadsheets. We build shared tools so server owners can spend their time on rules, stories, and players instead of server setup.
 
 ### Projects
 
-- **[CROWN](https://itscrown.app/)** *(Flagship)* — Modular Discord operations platform for Roblox and Discord RP communities. Unifies tactical Radio, automated quorum Sessions, Economy Core &amp; Pro (banking, businesses, taxes, loans, payroll), and Applications in one cohesive system. ([Documentation](https://royalratsproductions.com/docs/))
-- **Completed projects:** `CHRP` · `CALYX` · `FIRE` — earlier ecosystem and roleplay initiatives that shaped our engineering standards and laid the groundwork for CROWN.
+- **[CROWN](https://itscrown.app/)** is our main Discord bot for Roblox and Discord RP servers. Free modules cover Radio, Sessions, and Economy Core. Paid plans add Applications, Economy Pro (cards, loans, businesses, taxes, payroll), and extended server branding. [Read the docs](https://royalratsproductions.com/docs/).
+- **Past projects:** `CHRP`, `CALYX`, `FIRE`.
 
-### How We Build
+### Principles
 
-- **Standardize infrastructure, not creativity** — raise the baseline quality of RP operations while leaving every community free to keep its own rules and identity.
-- **Never sell oxygen** — the free core must remain genuinely useful; paid tiers expand capability rather than inventing artificial paywalls.
-- **Solutions over feature lists** — every module exists to solve a real operational problem without shifting internal complexity onto the user.
-- **Long-term trust over quick wins** — reputation is built over years; temporary workarounds do not become permanent architecture.
+- **Keep the free tier useful.** Paid modules add new tools instead of locking basic features behind a paywall.
+- **Standardize the tools, not the server.** Every community keeps its own rules and style.
+- **Add features with a clear purpose.** If a setting or command does not solve a real admin problem, we leave it out.
+- **Do not ship temporary hacks as final.** We prefer slower changes that hold up over time.
 
-### Team &amp; Community
+### Team
 
-Led by [@MRrat6005](https://github.com/MRrat6005) (Founder &amp; Owner) and `@myska71` (Co-owner), alongside our development and roleplay teams and community partners including **ER:LC Russia**.
+Run by [@MRrat6005](https://github.com/MRrat6005) (Founder) and `@myska71` (Co-owner), with our development and roleplay teams and partners at ER:LC Russia.
 
-Interested in collaborations, integrations, or joining the team? Reach out on [Discord](https://discord.gg/TAm6NWhEka) or visit [royalratsproductions.com](https://royalratsproductions.com/).
+Questions or collaboration: join our [Discord](https://discord.gg/TAm6NWhEka) or see [royalratsproductions.com](https://royalratsproductions.com/). Legal details are in the [Terms of Use](https://royalratsproductions.com/docs/legal/terms).
