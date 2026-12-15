@@ -19,14 +19,15 @@
 
 ### About
 
-Royal Rats Productions (RRP) is an independent team making tools for Roblox and Discord roleplay servers. We are not a registered company.
+Royal Rats Productions (RRP) is an independent team of two making tools for Roblox and Discord roleplay servers. We are not a registered company.
 
-Most small RP servers cannot hire developers, so admins rely on scattered bots and manual spreadsheets. We build shared tools so server owners can spend their time on rules, stories, and players instead of server setup.
+Our tools come from running and moderating RP servers ourselves. After working inside external RP communities, we started building CROWN in late 2025 and tested it on our own whitelisted server, Chapel Hills RolePlay (CHRP). After CHRP closed in August 2026, we stopped running our own server and focused fully on CROWN and server partnerships.
 
-### Projects
+### Work
 
 - **[CROWN](https://itscrown.app/)** is our main Discord bot for Roblox and Discord RP servers. Free modules cover Radio, Sessions, and Economy Core. Paid plans add Applications, Economy Pro (cards, loans, businesses, taxes, payroll), and extended server branding. [Read the docs](https://royalratsproductions.com/docs/).
-- **Past projects:** `CHRP`, `CALYX`, `FIRE`.
+- **ER:LC Russia / MRP Global** is a partnership. ER:LC Russia owns MRP Global; we help with strategy, marketing, technical work, and CROWN setup.
+- **Chapel Hills RolePlay (CHRP)** was our own whitelisted RP server (March to August 2026). We ran it as a live testbed for CROWN, and that experience shaped how we build for server admins and players.
 
 ### Principles
 
@@ -37,6 +38,6 @@ Most small RP servers cannot hire developers, so admins rely on scattered bots a
 
 ### Team
 
-Run by [@MRrat6005](https://github.com/MRrat6005) (Founder) and [@Mysechka](https://github.com/Mysechka) (Co-owner), with our development and roleplay teams and partners at ER:LC Russia.
+RRP is run by [@MRrat6005](https://github.com/MRrat6005) (Founder, product direction and RP server operations) and [@Mysechka](https://github.com/Mysechka) (Co-owner, backend and server infrastructure).
 
-Questions or collaboration: join our [Discord](https://discord.gg/TAm6NWhEka) or see [royalratsproductions.com](https://royalratsproductions.com/). Legal details are in the [Terms of Use](https://royalratsproductions.com/docs/legal/terms).
+For CROWN questions or partnership talks, join our [Discord](https://discord.gg/TAm6NWhEka). Legal details are in the [Terms of Use](https://royalratsproductions.com/docs/legal/terms).
