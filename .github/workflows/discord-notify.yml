@@ -130,12 +130,6 @@ jobs:
                                   "label": "Открыть репозиторий" if lang == "ru" else "Open Repository",
                                   "url": repo_url,
                               },
-                              {
-                                  "type": 2,
-                                  "style": 5,
-                                  "label": "⭐ Поставить звезду" if lang == "ru" else "⭐ Star on GitHub",
-                                  "url": repo_url,
-                              },
                           ],
                       }
                   )
