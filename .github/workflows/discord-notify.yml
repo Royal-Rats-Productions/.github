@@ -1,0 +1,179 @@
+name: RRP Discord Push Notification
+
+on:
+  workflow_call:
+    secrets:
+      DISCORD_WEBHOOK_RU:
+        required: false
+      DISCORD_WEBHOOK_EN:
+        required: false
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send localized Components V2 notifications
+        env:
+          WEBHOOK_RU: ${{ secrets.DISCORD_WEBHOOK_RU }}
+          WEBHOOK_EN: ${{ secrets.DISCORD_WEBHOOK_EN }}
+          GITHUB_EVENT_PATH: ${{ github.event_path }}
+          ACTOR: ${{ github.actor }}
+          REPO_FULL: ${{ github.repository }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import urllib.error
+          import urllib.request
+
+          webhook_ru = (os.environ.get("WEBHOOK_RU") or "").strip()
+          webhook_en = (os.environ.get("WEBHOOK_EN") or "").strip()
+          if not webhook_ru and not webhook_en:
+              print("No Discord webhook secrets configured; skipping notification.")
+              raise SystemExit(0)
+
+          with open(os.environ["GITHUB_EVENT_PATH"], "r", encoding="utf-8") as f:
+              event = json.load(f)
+
+          repo = event.get("repository") or {}
+          is_private = bool(repo.get("private", True))
+          repo_full = repo.get("full_name") or os.environ["REPO_FULL"]
+          repo_url = repo.get("html_url") or f"https://github.com/{repo_full}"
+          stars = repo.get("stargazers_count") or 0
+          branch = os.environ.get("REF_NAME") or "main"
+
+          sender = event.get("sender") or {}
+          actor = sender.get("login") or os.environ.get("ACTOR") or "unknown"
+          avatar_url = sender.get("avatar_url") or "https://github.com/github.png"
+          actor_url = f"https://github.com/{actor}"
+
+          commits = event.get("commits") or []
+          if not commits and event.get("head_commit"):
+              commits = [event["head_commit"]]
+
+          def format_commits(lang: str) -> str:
+              if not commits:
+                  return "_Нет текста коммита_" if lang == "ru" else "_No commit message_"
+              lines = []
+              shown = commits[:5]
+              for c in shown:
+                  sha = (c.get("id") or "")[:7]
+                  first_line = (c.get("message") or "").splitlines()[0].strip()
+                  if len(first_line) > 140:
+                      first_line = first_line[:137] + "..."
+                  c_url = c.get("url")
+                  if not is_private and sha and c_url:
+                      lines.append(f"- [`{sha}`]({c_url}) {first_line}")
+                  elif sha:
+                      lines.append(f"- `{sha}` {first_line}")
+                  else:
+                      lines.append(f"- {first_line}")
+              extra = len(commits) - len(shown)
+              if extra > 0:
+                  if lang == "ru":
+                      lines.append(f"- _...и ещё {extra} комм._")
+                  else:
+                      lines.append(f"- _...and {extra} more commit(s)_")
+              return "\n".join(lines)
+
+          def build_payload(lang: str) -> dict:
+              accent_color = 0xC9C4D8 if is_private else 0x8263CE
+              if is_private:
+                  title = (
+                      f"### Обновление · {repo_full}"
+                      if lang == "ru"
+                      else f"### Update · {repo_full}"
+                  )
+              else:
+                  title = (
+                      f"### ✨ Open Source · {repo_full}"
+                      if lang == "ru"
+                      else f"### ✨ Open Source · {repo_full}"
+                  )
+
+              meta_parts = [f"`{branch}`"]
+              if not is_private and stars > 0:
+                  meta_parts.append(f"⭐ {stars}")
+              meta_line = " · ".join(meta_parts)
+
+              author_line = (
+                  f"-# — автор: [{actor}]({actor_url})"
+                  if lang == "ru"
+                  else f"-# — by [{actor}]({actor_url})"
+              )
+
+              container_children = [
+                  {
+                      "type": 9,
+                      "components": [
+                          {"type": 10, "content": f"{title}\n{meta_line}"},
+                          {"type": 10, "content": format_commits(lang)},
+                      ],
+                      "accessory": {
+                          "type": 11,
+                          "media": {"url": avatar_url},
+                      },
+                  },
+                  {"type": 14, "divider": True, "spacing": 1},
+                  {"type": 10, "content": author_line},
+              ]
+
+              if not is_private:
+                  container_children.append(
+                      {
+                          "type": 1,
+                          "components": [
+                              {
+                                  "type": 2,
+                                  "style": 5,
+                                  "label": "Открыть репозиторий" if lang == "ru" else "Open Repository",
+                                  "url": repo_url,
+                              },
+                              {
+                                  "type": 2,
+                                  "style": 5,
+                                  "label": "⭐ Поставить звезду" if lang == "ru" else "⭐ Star on GitHub",
+                                  "url": repo_url,
+                              },
+                          ],
+                      }
+                  )
+
+              return {
+                  "flags": 32768,
+                  "components": [
+                      {
+                          "type": 17,
+                          "accent_color": accent_color,
+                          "components": container_children,
+                      }
+                  ],
+              }
+
+          def send(webhook_url: str, lang: str) -> None:
+              sep = "&" if "?" in webhook_url else "?"
+              target = f"{webhook_url}{sep}with_components=true"
+              data = json.dumps(build_payload(lang)).encode("utf-8")
+              req = urllib.request.Request(
+                  target,
+                  data=data,
+                  headers={
+                      "Content-Type": "application/json",
+                      "User-Agent": "RRP-Discord-Notify/1.0",
+                  },
+                  method="POST",
+              )
+              try:
+                  with urllib.request.urlopen(req, timeout=20) as resp:
+                      print(f"[{lang.upper()}] Sent successfully (HTTP {resp.status})")
+              except urllib.error.HTTPError as e:
+                  body = e.read().decode("utf-8", errors="replace")
+                  print(f"[{lang.upper()}] Failed HTTP {e.code}: {body}")
+                  raise
+
+          if webhook_ru:
+              send(webhook_ru, "ru")
+          if webhook_en:
+              send(webhook_en, "en")
+          PY
